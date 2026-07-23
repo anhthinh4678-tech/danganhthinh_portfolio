@@ -1,0 +1,1819 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galaxy Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Baloo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+        }
+
+        body {
+            background-color: #050b14;
+            background-image: url('anh.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #e0f7fa;
+            min-height: 100vh;
+            overflow-x: hidden;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .stars-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            box-shadow: 0 0 10px 2px rgba(255,255,255,0.8);
+            animation: moveStar linear infinite;
+        }
+        @keyframes moveStar {
+            from { transform: translateY(100vh) scale(0.5); opacity: 0.2; }
+            to { transform: translateY(-10vh) scale(1.5); opacity: 1; }
+        }
+
+        #audio-btn {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 999;
+            background: rgba(0, 229, 255, 0.1);
+            border: 2px solid #00e5ff;
+            color: #00e5ff;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.3);
+            transition: all 0.3s;
+            backdrop-filter: blur(5px);
+        }
+        #audio-btn:hover { background: #00e5ff; color: #000; box-shadow: 0 0 20px #00e5ff; }
+
+        #cover-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('cover.png');
+            background-size: cover;
+            background-position: center;
+            background-color: #000;
+            z-index: 200;
+            cursor: default;
+            transition: opacity 0.6s ease;
+        }
+        #cover-screen.fade-out {
+            opacity: 0;
+            pointer-events: none;
+        }
+        #cover-folio-hotspot {
+            position: absolute;
+            top: 32%;
+            left: 12%;
+            width: 78%;
+            height: 30%;
+            cursor: pointer;
+            z-index: 5;
+        }
+        #cover-folio-hotspot:hover {
+            outline: 2px dashed rgba(0, 229, 255, 0.5);
+            outline-offset: 4px;
+        }
+        #cover-hint {
+            position: absolute;
+            bottom: 8%;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #fff;
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0.7;
+            animation: hintPulse 1.8s ease-in-out infinite;
+            pointer-events: none;
+            text-shadow: 0 0 10px #00e5ff;
+        }
+        @keyframes hintPulse {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 0.9; }
+        }
+
+        #intro-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: #000;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            padding-bottom: 10vh;
+            transition: opacity 1s ease;
+        }
+        video { width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; z-index: 101; }
+
+        .intro-box {
+            position: relative;
+            z-index: 102;
+            background: rgba(10, 15, 40, 0.8);
+            padding: 30px;
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.2);
+            backdrop-filter: blur(10px);
+            animation: popIn 1s ease;
+        }
+        .intro-box h2 {
+            font-size: 22px;
+            color: #fff;
+            margin-bottom: 25px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+        .intro-btn-group { display: flex; gap: 20px; justify-content: center; }
+        .btn-intro {
+            padding: 10px 30px;
+            font-size: 15px; font-weight: 600; cursor: pointer;
+            border-radius: 5px; transition: all 0.3s; text-transform: uppercase;
+        }
+        .btn-yes { background: rgba(0, 229, 255, 0.15); color: #00e5ff; border: 1px solid #00e5ff; }
+        .btn-yes:hover { background: #00e5ff; color: #000; box-shadow: 0 0 20px #00e5ff; }
+        .btn-no { background: rgba(255, 255, 255, 0.05); color: #aaa; border: 1px solid #777; }
+        .btn-no:hover { background: #fff; color: #000; border-color: #fff; box-shadow: 0 0 20px #fff; }
+
+        nav {
+            background: rgba(5, 10, 25, 0.8); padding: 15px 25px; display: flex; justify-content: space-between;
+            align-items: center; border-bottom: 1px solid rgba(0, 229, 255, 0.3); z-index: 10; flex-wrap: wrap; gap: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        .nav-left { display: flex; align-items: center; gap: 40px; }
+
+        .nav-links { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+        .nav-links li {
+            text-transform: uppercase; letter-spacing: 1px; color: #7a94b5;
+            padding: 8px 12px; border-radius: 4px; transition: all 0.3s ease;
+            cursor: pointer; font-weight: 500; font-size: 13px;
+        }
+        .nav-links li:hover { color: #fff; background: rgba(255,255,255,0.05); }
+        .nav-links li.active-glow {
+            color: #00e5ff; background: rgba(0, 229, 255, 0.1);
+            text-shadow: 0 0 8px #00e5ff; border: 1px solid rgba(0, 229, 255, 0.3);
+        }
+
+        .btn-back {
+            background: rgba(255, 60, 100, 0.1); color: #ff3c64; border: 1px solid #ff3c64;
+            padding: 8px 15px; border-radius: 4px; cursor: pointer; font-weight: 600;
+            transition: all 0.3s; text-transform: uppercase; font-size: 13px;
+        }
+        .btn-back:hover { background: #ff3c64; color: #fff; box-shadow: 0 0 15px rgba(255, 60, 100, 0.5); }
+
+        #main-content { display: none; width: 100%; flex-direction: column; flex: 1; }
+        .game-area { display: flex; flex: 1; padding: 30px; justify-content: center; align-items: flex-start; flex-wrap: wrap; gap: 50px; }
+
+        .chessboard {
+            display: grid; grid-template-columns: repeat(8, min(10vw, 60px)); grid-template-rows: repeat(8, min(10vw, 60px));
+            border: 2px solid #00e5ff;
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.3), 0 0 30px rgba(0, 229, 255, 0.1);
+            background: #1a2f4c;
+        }
+
+        .square { width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; cursor: pointer; position: relative; }
+        .square.light { background-color: #2b456b; }
+        .square.dark { background-color: #1a2f4c; }
+
+        .square.selected { background-color: rgba(0, 229, 255, 0.25) !important; box-shadow: inset 0 0 15px #00e5ff; }
+        .square.last-move { background-color: rgba(255, 255, 255, 0.1) !important; }
+        .square.in-check { background-color: rgba(255, 42, 109, 0.3) !important; box-shadow: inset 0 0 15px #ff2a6d; }
+
+        .piece {
+            font-size: min(7vw, 42px);
+            user-select: none;
+            transition: all 0.2s ease;
+            line-height: 1;
+        }
+
+        .piece.white {
+            color: #ffffff;
+            text-shadow: 0 0 4px #00e5ff, 0 0 10px #00e5ff, 0 0 15px #00e5ff;
+        }
+
+        .piece.black {
+            color: #000000;
+            text-shadow: 0 0 3px #ff2a6d, 0 0 6px #ff2a6d, 0 0 12px #ff2a6d;
+        }
+
+        .piece:hover { transform: scale(1.15) translateY(-2px); }
+
+        .hint::after { content: ''; position: absolute; width: 25%; height: 25%; background: rgba(0, 229, 255, 0.6); border-radius: 50%; box-shadow: 0 0 8px #00e5ff; z-index: 2; }
+        .hint-capture::after { content: ''; position: absolute; width: 80%; height: 80%; border: 3px solid rgba(255, 42, 109, 0.8); border-radius: 50%; box-shadow: inset 0 0 10px #ff2a6d; z-index: 2; }
+
+        .info-panel {
+            width: 100%; max-width: 450px; height: 500px;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex; flex-direction: column;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            transition: max-width 0.4s ease;
+        }
+        .info-panel.wide-mode {
+            max-width: 900px;
+            height: 600px;
+        }
+
+        .chat-header {
+            padding: 15px; border-bottom: 1px solid rgba(0, 229, 255, 0.2); text-align: center;
+            font-weight: 600; color: #00e5ff; font-size: 15px; letter-spacing: 1px; text-transform: uppercase;
+        }
+
+        .chat-messages { flex: 1; padding: 25px; overflow-y: auto; display: flex; flex-direction: column; gap: 20px; scrollbar-width: thin; scrollbar-color: #00e5ff transparent; scroll-behavior: smooth; }
+
+        .message { padding: 15px 20px; border-radius: 6px; line-height: 1.6; animation: popIn 0.3s ease forwards; font-size: 14px; }
+
+        .msg-success { 
+    background: rgba(0, 20, 15, 0.75); /* Tối nền đằng sau để chữ nổi lên */
+    border-left: 4px solid #00ff96; 
+    color: #ffffff;                    /* Chuyển toàn bộ nội dung sang màu trắng rõ nét */
+    font-size: 14px; 
+    line-height: 1.7; 
+    border-radius: 6px;
+}
+
+/* Loại bỏ hoàn toàn kiểu chữ nghiêng bị mờ nhòe */
+.msg-success em { 
+    font-style: normal;  /* Chuyển chữ nghiêng thành chữ thẳng đứng */
+    color: #ffffff;      /* Đảm bảo màu trắng tinh */
+}
+
+.msg-success strong { 
+    color: #00ff96; 
+    display: block; 
+    margin-bottom: 8px; 
+    font-size: 15px; 
+    font-weight: 700;
+    text-shadow: 0 0 8px rgba(0, 255, 150, 0.4); /* Thêm viền sáng nhẹ cho tiêu đề */
+}
+
+
+        .msg-system { 
+    align-self: center; 
+    color: #ffffff; /* Đổi màu chữ sang trắng tinh */
+    font-weight: 600; /* Tăng độ đậm của chữ */
+    font-style: normal; /* Bỏ chữ nghiêng để dễ đọc hơn */
+    text-align: center; 
+    font-size: 14px; /* Tăng nhẹ cỡ chữ lên một chút */
+    background: rgba(0, 0, 0, 0.65); /* Tăng độ tối nền đằng sau để nổi bật chữ hơn */
+    padding: 10px 20px; 
+    border: 1px solid rgba(0, 229, 255, 0.3); /* Thêm viền mờ màu xanh dạ quang cho đồng bộ theme */
+    border-radius: 6px;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.5); /* Thêm hiệu ứng phát sáng mờ nhẹ cho chữ */
+}
+        .msg-alert {
+            color: #ff2a6d;
+            font-weight: 700;
+            font-style: normal;
+            letter-spacing: 0.5px;
+            border: 1px solid rgba(255, 42, 109, 0.5);
+            background: rgba(20, 2, 10, 0.88);
+            text-shadow: 0 0 4px #ff2a6d, 0 0 12px rgba(255, 42, 109, 0.85), 0 0 22px rgba(255, 42, 109, 0.5);
+            box-shadow: 0 0 18px rgba(255, 42, 109, 0.25);
+        }
+
+        .msg-web {
+            background: rgba(5, 12, 24, 0.92);
+            border: 1px solid rgba(0, 229, 255, 0.25);
+            border-left: 4px solid #00e5ff;
+            color: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .msg-web em { font-style: normal; }
+
+        @keyframes popIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .clickable-title {
+            color: #00e5ff;
+            font-weight: 600;
+            font-size: 15px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .clickable-title:hover {
+            color: #fff;
+            text-shadow: 0 0 10px #00e5ff;
+        }
+
+        /* ================= HỆ MẶT TRỜI 6 QUỸ ĐẠO ELIP ================= */
+        .solar-wrap {
+            display: none;
+            position: relative;
+            width: 100%;
+            height: calc(100vh - 100px);
+            min-height: 600px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+        .solar-wrap.active { display: block; }
+
+        .solar-stage {
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 100%; height: 100%;
+            transform: translate(-50%, -50%);
+        }
+
+        .orbit-lines-container {
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 100%; height: 100%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        .orbit-ellipse-line {
+    position: absolute;
+    top: 50%; left: 50%;
+    /* Đổi viền sang màu trắng mờ */
+    border: 1px dashed rgba(255, 255, 255, 0.5); 
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    /* Đổi hiệu ứng phát sáng (glow) sang màu trắng */
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.6), inset 0 0 15px rgba(255, 255, 255, 0.3); 
+}
+
+        .planet {
+            position: absolute;
+            top: 50%; left: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            will-change: transform;
+            transition: filter 0.3s ease;
+        }
+
+        .planet-img-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .planet img {
+            max-width: 150px;
+            max-height: 150px;
+            object-fit: contain;
+            display: block;
+            mix-blend-mode: screen; 
+            filter: drop-shadow(0 0 12px rgba(0, 229, 255, 0.7));
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+
+        .planet-label {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #ffffff;
+            white-space: nowrap;
+            pointer-events: none;
+            z-index: 10;
+            text-shadow: 0 0 8px #00e5ff, 0 0 16px #00e5ff, 0 2px 4px #000;
+        }
+
+        .planet:hover img {
+            filter: drop-shadow(0 0 25px #00e5ff) brightness(1.2);
+            transform: scale(1.1);
+        }
+
+        .planet-detail-box {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            width: min(90vw, 700px);
+            max-height: min(80vh, 500px);
+            background: linear-gradient(135deg, rgba(10, 15, 35, 0.96) 0%, rgba(5, 10, 25, 0.98) 100%);
+            border: 1px solid rgba(0, 229, 255, 0.5);
+            border-left: 6px solid #00e5ff;
+            border-radius: 12px;
+            box-shadow: 0 0 40px rgba(0, 229, 255, 0.3);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            display: flex;
+            flex-direction: column;
+            z-index: 300;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.35s ease;
+        }
+        .planet-detail-box.open {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .planet-detail-header {
+            padding: 20px 25px 10px;
+            text-align: center;
+            position: relative;
+        }
+        .planet-detail-title {
+    font-family: 'Baloo 2', 'Montserrat', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #7dfcff;
+    text-transform: uppercase;
+    text-shadow:
+        0 0 6px #ffffff,
+        0 0 14px #00e5ff,
+        0 0 26px #00e5ff,
+        0 0 40px rgba(0, 229, 255, 0.6);
+    animation: titleGlowPulse 2.4s ease-in-out infinite;
+}
+        @keyframes titleGlowPulse {
+            0%, 100% {
+                text-shadow:
+                    0 0 6px #ffffff,
+                    0 0 14px #00e5ff,
+                    0 0 26px #00e5ff,
+                    0 0 40px rgba(0, 229, 255, 0.6);
+            }
+            50% {
+                text-shadow:
+                    0 0 10px #ffffff,
+                    0 0 22px #00e5ff,
+                    0 0 38px #00e5ff,
+                    0 0 60px rgba(0, 229, 255, 0.8);
+            }
+        }
+        .planet-detail-subtitle {
+            display: none;
+        }
+
+        .planet-detail-close {
+            position: absolute;
+            top: 15px; right: 15px;
+            width: 30px; height: 30px;
+            border-radius: 50%;
+            border: 1px solid rgba(0, 229, 255, 0.4);
+            background: rgba(0, 229, 255, 0.1);
+            color: #00e5ff;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .planet-detail-close:hover { background: #ff3c64; border-color: #ff3c64; color: #fff; }
+
+        .planet-detail-body {
+            padding: 15px 30px 25px;
+            overflow-y: auto;
+            color: #d0e5f5;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+        .planet-detail-body strong, .planet-detail-body b { color: #fff; }
+        .planet-detail-body a { color: #00e5ff; text-decoration: none; }
+
+        /* ===== Mở rộng khung riêng cho mục CONTACT ===== */
+        .planet-detail-box.contact-mode {
+            width: min(94vw, 900px);
+            max-height: min(88vh, 620px);
+        }
+        .planet-detail-box.education-mode {
+            width: min(94vw, 900px);
+            max-height: min(88vh, 640px);
+        }
+
+        /* ===== Layout form liên hệ 2 cột ===== */
+        .contact-layout {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        .contact-info-col {
+            flex: 1 1 260px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .contact-icon {
+            flex-shrink: 0;
+            width: 44px; height: 44px;
+            border-radius: 12px;
+            background: rgba(0, 229, 255, 0.12);
+            border: 1px solid rgba(0, 229, 255, 0.4);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 19px;
+        }
+        .contact-text-label {
+            font-size: 11px;
+            letter-spacing: 1px;
+            color: #7fa9bb;
+            text-transform: uppercase;
+            margin-bottom: 3px;
+        }
+        .contact-text-value {
+            font-size: 14px;
+            font-weight: 700;
+            color: #fff;
+            word-break: break-word;
+        }
+        .contact-text-value a { color: #7dfcff; }
+.contact-text-value a:hover {
+    color: #90caf9; /* Màu hơi sáng nhẹ khi di chuột vào */
+}
+
+        .contact-form-col {
+            flex: 1 1 300px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .contact-form-col label {
+            display: block;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+            color: #9cc9d8;
+            margin-bottom: 6px;
+        }
+        .contact-form-col input,
+        .contact-form-col textarea {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 229, 255, 0.35);
+            border-radius: 10px;
+            padding: 12px 14px;
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .contact-form-col input:focus,
+        .contact-form-col textarea:focus {
+            border-color: #00e5ff;
+            box-shadow: 0 0 12px rgba(0, 229, 255, 0.35);
+        }
+        .contact-form-col textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        .contact-submit-btn {
+            margin-top: 4px;
+            width: 100%;
+            border: none;
+            border-radius: 30px;
+            padding: 13px 20px;
+            background: linear-gradient(90deg, #00b8d4, #00e5ff);
+            color: #04121a;
+            font-weight: 800;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            box-shadow: 0 0 18px rgba(0, 229, 255, 0.5);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .contact-submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 26px rgba(0, 229, 255, 0.8);
+        }
+        .contact-submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .contact-form-status {
+            font-size: 12px;
+            min-height: 16px;
+            text-align: center;
+            color: #7dfcff;
+        }
+        @media (max-width: 560px) {
+            .contact-layout { gap: 22px; }
+        }
+
+        /* ===== Layout EDUCATION: 2 khung ảnh lớn nằm 2 bên, caption bên dưới ===== */
+        .education-layout {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 10px;
+        }
+        .education-photo-block {
+            flex: 1 1 320px;
+            max-width: 380px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .education-photo-frame {
+            display: block;
+            width: 100%;
+            background: #fdfdfd;
+            padding: 12px 12px 28px;
+            border-radius: 4px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+            cursor: pointer;
+        }
+        .education-photo-frame img {
+            display: block;
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 2px;
+        }
+        .education-photo-block:nth-child(1) .education-photo-frame { transform: rotate(-4deg); }
+        .education-photo-block:nth-child(2) .education-photo-frame { transform: rotate(4deg); }
+        .education-photo-block:nth-child(1) .education-photo-frame:hover {
+            transform: rotate(-6deg) translateY(-4px) scale(1.04);
+            box-shadow: 0 14px 28px rgba(0, 229, 255, 0.35);
+        }
+        .education-photo-block:nth-child(2) .education-photo-frame:hover {
+            transform: rotate(6deg) translateY(-4px) scale(1.04);
+            box-shadow: 0 14px 28px rgba(0, 229, 255, 0.35);
+        }
+        .education-photo-caption {
+            margin-top: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #fff;
+            text-align: center;
+            text-shadow: 0 0 8px rgba(0, 229, 255, 0.4);
+        }
+        @media (max-width: 560px) {
+            .education-layout { gap: 26px; }
+            .education-photo-frame img { height: 180px; }
+        }
+
+        /* ===== Ảnh polaroid rơi khi mở ABOUT ME ===== */
+        #falling-photos-layer {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 250;
+            overflow: hidden;
+        }
+        .falling-photo {
+            position: absolute;
+            top: -220px;
+            width: 130px;
+            background: linear-gradient(135deg, rgba(10, 15, 35, 0.9) 0%, rgba(5, 10, 25, 0.98) 100%);
+            padding: 8px 8px 20px;
+            border-radius: 4px;
+            border: 1px solid rgba(0, 229, 255, 0.5);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6), 0 0 15px rgba(0, 229, 255, 0.15);
+            animation-name: fallDown;
+            animation-timing-function: linear;
+            animation-fill-mode: forwards;
+        }
+        .falling-photo img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            height: auto;
+            object-fit: cover;
+            border-radius: 2px;
+        }
+        @keyframes fallDown {
+            from { transform: translateY(0) rotate(var(--rot-start)); opacity: 0; }
+            5%   { opacity: 1; }
+            95%  { opacity: 1; }
+            to   { transform: translateY(calc(100vh + 260px)) rotate(var(--rot-end)); opacity: 0; }
+        }
+
+        /* ===== Entry mục in đậm có thể click để mở card ảnh ===== */
+        .exp-entry-title {
+            cursor: pointer;
+            position: relative;
+            display: inline-block;
+            transition: all 0.25s ease;
+        }
+        .exp-entry-title:hover {
+            color: #00e5ff;
+            text-shadow: 0 0 10px #00e5ff, 0 0 18px rgba(0, 229, 255, 0.6);
+        }
+        .exp-entry-title::after {
+            content: '👆';
+            font-size: 13px;
+            margin-left: 8px;
+            display: inline-block;
+            animation: pointerNudge 1.6s ease-in-out infinite;
+        }
+        @keyframes pointerNudge {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25%      { transform: translate(2px, -2px) rotate(-8deg); }
+            50%      { transform: translate(0, 0) rotate(0deg); }
+            75%      { transform: translate(-2px, -1px) rotate(6deg); }
+        }
+
+        /* ===== Overlay hiển thị 4 lá bài ảnh ===== */
+        .card-gallery-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(2, 5, 15, 0.88);
+            backdrop-filter: blur(6px);
+            z-index: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .card-gallery-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .card-gallery-inner {
+            width: min(92vw, 980px);
+            max-height: 88vh;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        .card-gallery-title {
+            text-align: center;
+            font-family: 'Baloo 2', 'Montserrat', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: #7dfcff;
+            text-shadow: 0 0 8px #ffffff, 0 0 18px #00e5ff, 0 0 32px rgba(0,229,255,0.6);
+            letter-spacing: 1px;
+            margin-bottom: 22px;
+            text-transform: uppercase;
+        }
+        .card-gallery-grid {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+        }
+        .photo-card {
+            width: min(80vw, 560px);
+            background: linear-gradient(160deg, rgba(15,20,45,0.9) 0%, rgba(5,10,25,0.95) 100%);
+            border: 4px solid rgba(0, 229, 255, 0.75);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 0 22px rgba(0, 229, 255, 0.5), 0 0 50px rgba(0, 229, 255, 0.25), inset 0 0 20px rgba(0, 229, 255, 0.08);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            cursor: pointer;
+            position: relative;
+        }
+        .photo-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 32px rgba(0, 229, 255, 0.75), 0 0 65px rgba(0, 229, 255, 0.35), inset 0 0 20px rgba(0, 229, 255, 0.12);
+        }
+        .photo-card-img-wrap {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            background: #0a0f1f;
+        }
+        .photo-card-img-wrap img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .photo-card-caption {
+            padding: 14px 18px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            color: #e0f7fa;
+            text-align: center;
+            border-top: 3px solid rgba(0, 229, 255, 0.4);
+        }
+        .photo-card-hint {
+            position: absolute;
+            bottom: 60px;
+            right: 14px;
+            background: rgba(0, 0, 0, 0.55);
+            border: 1px solid rgba(0, 229, 255, 0.5);
+            color: #7dfcff;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 20px;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+        .card-gallery-nav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+        .card-gallery-arrow {
+            width: 42px; height: 42px;
+            border-radius: 50%;
+            border: 2px solid rgba(0, 229, 255, 0.6);
+            background: rgba(0, 229, 255, 0.1);
+            color: #00e5ff;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.25s ease;
+        }
+        .card-gallery-arrow:hover {
+            background: #00e5ff; color: #000;
+            box-shadow: 0 0 18px rgba(0, 229, 255, 0.7);
+        }
+        .card-gallery-counter {
+            color: #7a94b5;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            min-width: 50px;
+            text-align: center;
+        }
+        .card-gallery-close {
+            position: absolute;
+            top: 22px; right: 26px;
+            width: 38px; height: 38px;
+            border-radius: 50%;
+            border: 1px solid rgba(0, 229, 255, 0.5);
+            background: rgba(0, 229, 255, 0.1);
+            color: #00e5ff;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.25s ease;
+        }
+        .card-gallery-close:hover { background: #ff3c64; border-color: #ff3c64; color: #fff; box-shadow: 0 0 15px rgba(255,60,100,0.6); }
+
+        @media (max-width: 768px) {
+            .planet img { max-width: 90px; max-height: 90px; }
+            .planet-label { font-size: 11px; top: -22px; }
+            .planet-detail-title { font-size: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars-container" id="stars-container"></div>
+
+    <audio id="bg-music" src="nhac.mp3" loop></audio>
+    <button id="audio-btn">🔇</button>
+
+    <div id="cover-screen">
+        <div id="cover-folio-hotspot" title="Nhấn vào đây để vào Portfolio"></div>
+        <div id="cover-hint">Nhấn vào "folio" để bắt đầu</div>
+    </div>
+
+    <div id="intro-screen" style="display:none;">
+        <video id="intro-vid" src="video.mp4#t=11" autoplay muted loop playsinline></video>
+
+        <div class="intro-box">
+            <h2>Do you want to play chess?<h2>
+            <div class="intro-btn-group">
+                <button class="btn-intro btn-yes" id="btn-yes">Yes</button>
+                <button class="btn-intro btn-no" id="btn-no">No</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="falling-photos-layer"></div>
+
+    <div id="main-content">
+        <nav>
+            <div class="nav-left">
+                <div style="font-size: 22px; font-weight: 700; color: #fff; letter-spacing: 2px;">MY PORTFOLIO</div>
+                <ul class="nav-links">
+                    <li id="nav-about" data-key="P">ABOUT</li>
+                    <li id="nav-skills" data-key="Q">SKILLS</li>
+                    <li id="nav-experience" data-key="N">EXPERIENCE</li>
+                    <li id="nav-education" data-key="B">EDUCATION</li>
+                    <li id="nav-awards" data-key="R">AWARDS</li>
+                    <li id="nav-contact" data-key="K">CONTACT</li>
+                </ul>
+            </div>
+            <button id="btn-back" class="btn-back">🔙 BACK</button>
+        </nav>
+
+        <div class="game-area" id="game-area">
+            <div class="chessboard" id="board"></div>
+
+            <div class="info-panel" id="info-panel">
+                <div class="chat-header" id="panel-title">BATTLE LOG & THÔNG TIN</div>
+                <div class="chat-messages" id="chat-content"></div>
+            </div>
+        </div>
+
+        <!-- ===== HỆ MẶT TRỜI CHẾ ĐỘ "NO" - 6 QUỸ ĐẠO ELIP ===== -->
+        <div class="solar-wrap" id="solar-wrap">
+            <div class="solar-stage" id="solar-stage">
+                <div class="orbit-lines-container" id="orbit-lines-container"></div>
+
+                <div id="planet-layer"></div>
+
+                <div class="planet-detail-box" id="planet-detail-box">
+                    <div class="planet-detail-header">
+                        <div class="planet-detail-title" id="planet-detail-title">[ ABOUT ME ]</div>
+                        <div class="planet-detail-close" id="planet-detail-close">✕</div>
+                    </div>
+                    <div class="planet-detail-body" id="planet-detail-body">
+                        Nội dung...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== OVERLAY GALLERY 4 LÁ BÀI ẢNH ===== -->
+    <div class="card-gallery-overlay" id="card-gallery-overlay">
+        <div class="card-gallery-close" id="card-gallery-close">✕</div>
+        <div class="card-gallery-inner">
+            <div class="card-gallery-title" id="card-gallery-title">Gallery</div>
+            <div class="card-gallery-grid" id="card-gallery-grid"></div>
+            <div class="card-gallery-nav">
+                <div class="card-gallery-arrow" id="card-gallery-prev">‹</div>
+                <div class="card-gallery-counter" id="card-gallery-counter">1 / 4</div>
+                <div class="card-gallery-arrow" id="card-gallery-next">›</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const coverScreen = document.getElementById('cover-screen');
+        const coverHotspot = document.getElementById('cover-folio-hotspot');
+        const introVid = document.getElementById('intro-vid');
+
+        coverHotspot.addEventListener('click', () => {
+            coverScreen.classList.add('fade-out');
+            const introScreenEl = document.getElementById('intro-screen');
+            introScreenEl.style.display = 'flex';
+            introVid.currentTime = 11;
+            introVid.play().catch(() => {});
+            setTimeout(() => { coverScreen.style.display = 'none'; }, 650);
+        });
+
+        introVid.currentTime = 11;
+
+        const starsContainer = document.getElementById('stars-container');
+        for (let i = 0; i < 60; i++) {
+            let star = document.createElement('div');
+            star.className = 'star';
+            let size = Math.random() * 2 + 0.5;
+            star.style.width = size + 'px';
+            star.style.height = size + 'px';
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.animationDuration = (Math.random() * 6 + 4) + 's';
+            star.style.animationDelay = (Math.random() * 5) + 's';
+            starsContainer.appendChild(star);
+        }
+
+        const audio = document.getElementById('bg-music');
+        const audioBtn = document.getElementById('audio-btn');
+        let isPlaying = false;
+
+        audioBtn.addEventListener('click', () => {
+            if (isPlaying) { audio.pause(); audioBtn.innerText = '🔇'; }
+            else { audio.play(); audioBtn.innerText = '🔊'; }
+            isPlaying = !isPlaying;
+        });
+
+        function autoPlayMusic() {
+            audio.play().then(() => { isPlaying = true; audioBtn.innerText = '🔊'; })
+            .catch(err => { console.log("Cần kích hoạt âm thanh thủ công."); });
+        }
+
+        /* ===== DỮ LIỆU 4 LÁ BÀI ẢNH CHO TỪNG MỤC EXPERIENCE ===== */
+        /* Thay đường dẫn "photos/xxx.jpg" bằng ảnh thật của bạn.
+           Mỗi mục có 1 mảng cards, mỗi card có img + caption (bạn có thể chỉnh lại caption). */
+        const experienceGallery = {
+            'truyenthong': {
+                title: 'Ban Truyền thông - Enactus FTU',
+                cards: [
+                    { img: 'photos/truyenthong-1.jpg', caption: 'Sự kiện VSIC mùa thứ 14 - 2025' },
+                    { img: 'photos/truyenthong-2.jpg', caption: 'Dự án TOM mùa 1 - 2025' },
+                    { img: 'photos/truyenthong-3.png', caption: 'Sự kiện sinh nhật CLB lần thứ 17' },
+                    { img: 'photos/truyenthong-4.jpg', caption: 'Sự kiện tuyển gen 17.5' }
+                ]
+            },
+            'giasu': {
+                title: 'Gia sư Hóa học THCS',
+                cards: [
+                    { img: 'photos/giasu-1.png', caption: 'Xây dựng lộ trình phù hợp với từng học sinh' },
+                    { img: 'photos/giasu-2.png', caption: 'Thiết kế bài giảng sinh động' },
+                    { img: 'photos/giasu-3.png', caption: 'Luyện đề cùng học sinh' },
+                    { img: 'photos/giasu-4.png', caption: 'Ứng dụng các video thí nghiệm thực tế' }
+                ]
+            },
+            'nghiencuu': {
+                title: 'Nghiên cứu & Phân tích dữ liệu',
+                cards: [
+                    { img: 'photos/nghiencuu-1.png', caption: 'Viết báo cáo nghiên cứu' },
+                    { img: 'photos/nghiencuu-2.png', caption: 'Mô tả quan hệ giữa các thực thể' },
+                    { img: 'photos/nghiencuu-3.png', caption: 'Sử dụng Stata để chạy mô hình nghiên cứu' },
+                    { img: 'photos/nghiencuu-4.png', caption: 'Sử dụng SQL để giải quyết các yêu cầu đưa ra' }
+                ]
+            }
+        };
+
+        const galleryOverlay = document.getElementById('card-gallery-overlay');
+        const galleryGrid = document.getElementById('card-gallery-grid');
+        const galleryTitle = document.getElementById('card-gallery-title');
+        const galleryClose = document.getElementById('card-gallery-close');
+        const galleryPrevBtn = document.getElementById('card-gallery-prev');
+        const galleryNextBtn = document.getElementById('card-gallery-next');
+        const galleryCounter = document.getElementById('card-gallery-counter');
+
+        let currentGalleryKey = null;
+        let currentCardIndex = 0;
+
+        function renderCurrentCard() {
+            const data = experienceGallery[currentGalleryKey];
+            if (!data) return;
+            const card = data.cards[currentCardIndex];
+
+            galleryGrid.innerHTML = `
+                <div class="photo-card" id="photo-card-cycle">
+                    <div class="photo-card-img-wrap">
+                        <img src="${card.img}" alt="${card.caption}">
+                    </div>
+                    <div class="photo-card-caption">${card.caption}</div>
+                    <div class="photo-card-hint">Click to cycle cards!</div>
+                </div>
+            `;
+            galleryCounter.innerText = `${currentCardIndex + 1} / ${data.cards.length}`;
+
+            document.getElementById('photo-card-cycle').addEventListener('click', showNextCard);
+        }
+
+        function showNextCard() {
+            const data = experienceGallery[currentGalleryKey];
+            if (!data) return;
+            currentCardIndex = (currentCardIndex + 1) % data.cards.length;
+            renderCurrentCard();
+        }
+
+        function showPrevCard() {
+            const data = experienceGallery[currentGalleryKey];
+            if (!data) return;
+            currentCardIndex = (currentCardIndex - 1 + data.cards.length) % data.cards.length;
+            renderCurrentCard();
+        }
+
+        function openCardGallery(key) {
+            const data = experienceGallery[key];
+            if (!data) return;
+            currentGalleryKey = key;
+            currentCardIndex = 0;
+            galleryTitle.innerText = data.title;
+            renderCurrentCard();
+            galleryOverlay.classList.add('open');
+        }
+
+        function closeCardGallery() {
+            galleryOverlay.classList.remove('open');
+        }
+
+        galleryClose.addEventListener('click', closeCardGallery);
+        galleryPrevBtn.addEventListener('click', showPrevCard);
+        galleryNextBtn.addEventListener('click', showNextCard);
+        galleryOverlay.addEventListener('click', (e) => {
+            if (e.target === galleryOverlay) closeCardGallery();
+        });
+
+        const pieceData = {
+            'P': {
+                name: 'Tốt',
+                navId: 'nav-about',
+                title: 'ABOUT ME',
+                planetImg: 'planets/moon.png',
+                info: `Xin chào! Mình là <b>Đặng Ánh Thịnh</b>. Hiện tại mình là sinh viên K63 chuyên ngành <b>Tiêu chuẩn Kinh tế Quốc tế</b> tại <b>Trường Đại học Ngoại thương (FTU)</b>. Mình là người năng động, thân thiện và thích khám phá những điều mới. Mình quan tâm đến <b>Data Analytics, Market Research và Business Analysis</b>, đồng thời mong muốn sử dụng dữ liệu để giải quyết các vấn đề thực tiễn và tạo ra giá trị cho cộng đồng.`
+            },
+            'Q': {
+                name: 'Hậu',
+                navId: 'nav-skills',
+                title: 'SKILLS',
+                planetImg: 'planets/jupiter.png',
+                info: `<b>Technical Skills</b><br>• Excel<br>• Python (Pandas, Matplotlib)<br>• SQL<br>• Stata<br><br><b>Research Skills</b><br>• Econometrics<br>• Regression Analysis<br>• Academic Writing<br>• Data Visualization<br><br><b>Soft Skills</b><br>• Teamwork<br>• Communication<br>• Problem Solving<br>• Content Writing`
+            },
+            'N': {
+                name: 'Mã',
+                navId: 'nav-experience',
+                title: 'EXPERIENCE',
+                planetImg: 'planets/neptune.png',
+                info: `<b class="exp-entry-title" data-gallery="truyenthong">Thành viên Ban Truyền thông - Enactus FTU Hà Nội</b><br>• Tham gia xây dựng nội dung truyền thông cho các chiến dịch và dự án xã hội.<br>• Phối hợp lên ý tưởng, viết nội dung và hỗ trợ triển khai các hoạt động truyền thông.<br><br><b class="exp-entry-title" data-gallery="giasu">Gia sư Hóa học THCS</b><br>• Có kinh nghiệm gia sư môn Hóa học cho học sinh THCS theo hình thức online.<br>• Xây dựng lộ trình học phù hợp với năng lực của học sinh.<br>• Hỗ trợ củng cố kiến thức nền tảng, luyện tập giải bài và nâng cao kết quả học tập.<br><br><b class="exp-entry-title" data-gallery="nghiencuu">Nghiên cứu & Phân tích dữ liệu</b><br>• Thực hiện các bài nghiên cứu kinh tế bằng Python, Stata và SQL.<br>• Phân tích dữ liệu, trực quan hóa kết quả và viết báo cáo nghiên cứu.`
+            },
+            'B': {
+                name: 'Tượng',
+                navId: 'nav-education',
+                title: 'EDUCATION',
+                planetImg: 'planets/callisto.png',
+                info: `
+                    <div class="education-layout">
+                        <div class="education-photo-block">
+                            <div class="education-photo-frame">
+                                <img src="edu1.jpg" alt="Ảnh học tập 1">
+                            </div>
+                            <div class="education-photo-caption">Trường Đại học Ngoại Thương</div>
+                        </div>
+                        <div class="education-photo-block">
+                            <div class="education-photo-frame">
+                                <img src="edu2.jpg" alt="Ảnh học tập 2">
+                            </div>
+                            <div class="education-photo-caption">Khoa Kinh tế quốc tế</div>
+                        </div>
+                    </div>
+                `
+            },
+            'R': {
+                name: 'Xe',
+                navId: 'nav-awards',
+                title: 'ACHIEVEMENTS',
+                planetImg: 'planets/gj504b.png',
+                info: `• Giải Ba cấp tỉnh môn Hóa học lớp 11<br>• Giải Ba cấp tỉnh môn Hóa học lớp 12<br>• Giải Khuyến khích học sinh giỏi Hóa học vượt cấp lớp 12<br>• Chứng chỉ MOS Excel<br>• Google Data Analytics Foundations: Data, Data, Everywhere`
+            },
+            'K': {
+                name: 'Vua',
+                navId: 'nav-contact',
+                title: 'CONTACT',
+                planetImg: 'planets/55cancrie.png',
+                info: `
+                    <div class="contact-layout">
+                        <div class="contact-info-col">
+                            <div class="contact-item">
+                                <div class="contact-icon">📧</div>
+                                <div>
+                                    <div class="contact-text-label">Email</div>
+                                    <div class="contact-text-value"><a href="mailto:k63.2414410151@ftu.edu.vn">k63.2414410151@ftu.edu.vn</a></div>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon">💼</div>
+                                <div>
+                                    <div class="contact-text-label">LinkedIn</div>
+                                    <div class="contact-text-value"><a href="https://www.linkedin.com/in/th%E1%BB%8Bnh-%C4%91%E1%BA%B7ng-%C3%A1nh-97b702366/" target="_blank" rel="noopener noreferrer">Đặng Ánh Thịnh</a></div>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon">📘</div>
+                                <div>
+                                    <div class="contact-text-label">Facebook</div>
+                                    <div class="contact-text-value"><a href="https://www.facebook.com/anh.thinh.292497?locale=vi_VN" target="_blank" rel="noopener noreferrer">facebook.com/anh.thinh.292497</a></div>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon">📷</div>
+                                <div>
+                                    <div class="contact-text-label">Instagram</div>
+                                    <div class="contact-text-value"><a href="https://www.instagram.com/anh_thinhz/" target="_blank" rel="noopener noreferrer">@anh_thinhz</a></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="contact-form-col">
+                            <form id="contact-me-form" action="https://formsubmit.co/k63.2414410151@ftu.edu.vn" method="POST">
+                                <input type="hidden" name="_subject" value="Tin nhắn mới từ Portfolio">
+                                <input type="hidden" name="_captcha" value="false">
+                                <input type="hidden" name="_template" value="table">
+                                <label for="cf-name">Họ và tên</label>
+                                <input type="text" id="cf-name" name="Họ và tên" required placeholder="Nhập họ tên của bạn">
+                                <label for="cf-email">Địa chỉ Email</label>
+                                <input type="email" id="cf-email" name="Email" required placeholder="Nhập email của bạn">
+                                <label for="cf-message">Tin nhắn</label>
+                                <textarea id="cf-message" name="Tin nhắn" required placeholder="Nội dung tin nhắn..."></textarea>
+                                <button type="submit" class="contact-submit-btn" id="cf-submit-btn">Gửi Tin Nhắn</button>
+                                <div class="contact-form-status" id="cf-status"></div>
+                            </form>
+                        </div>
+                    </div>
+                `
+            }
+        };
+
+        const introScreen = document.getElementById('intro-screen');
+        const mainContent = document.getElementById('main-content');
+        const boardEl = document.getElementById('board');
+        const infoPanel = document.getElementById('info-panel');
+        const panelTitle = document.getElementById('panel-title');
+        const chatContent = document.getElementById('chat-content');
+        const gameArea = document.getElementById('game-area');
+        const solarWrap = document.getElementById('solar-wrap');
+        const planetLayer = document.getElementById('planet-layer');
+        const orbitLinesContainer = document.getElementById('orbit-lines-container');
+        const detailBox = document.getElementById('planet-detail-box');
+        const detailTitle = document.getElementById('planet-detail-title');
+        const detailBody = document.getElementById('planet-detail-body');
+        const detailClose = document.getElementById('planet-detail-close');
+
+        let isGameMode = true;
+
+        document.getElementById('btn-yes').addEventListener('click', () => {
+            isGameMode = true;
+            autoPlayMusic();
+            startGameMode();
+        });
+
+        document.getElementById('btn-no').addEventListener('click', () => {
+            isGameMode = false;
+            autoPlayMusic();
+            startStandardMode();
+        });
+
+        document.getElementById('btn-back').addEventListener('click', () => {
+            mainContent.style.display = 'none';
+            introScreen.style.display = 'flex';
+            setTimeout(() => { introScreen.style.opacity = '1'; }, 50);
+            stopSolarAnimation();
+        });
+
+        function hideIntro() {
+            introScreen.style.opacity = '0';
+            setTimeout(() => {
+                introScreen.style.display = 'none';
+                mainContent.style.display = 'flex';
+            }, 800);
+        }
+
+        function startGameMode() {
+            initInitialBoardState();
+            document.querySelectorAll('.nav-links li').forEach(item => item.classList.remove('active-glow'));
+            solarWrap.classList.remove('active');
+            stopSolarAnimation();
+            gameArea.style.display = 'flex';
+            boardEl.style.display = 'grid';
+            if (infoPanel) infoPanel.classList.remove('wide-mode');
+            panelTitle.innerText = "BATTLE LOG & THÔNG TIN";
+            chatContent.innerHTML = '<div class="message msg-system">Hệ thống: Hãy điều khiển quân Trắng tiêu diệt quân Đen để mở khóa thông tin của mình!</div>';
+            hideIntro();
+            renderBoard();
+        }
+
+        function startStandardMode() {
+            hideIntro();
+            gameArea.style.display = 'none';
+            solarWrap.classList.add('active');
+            document.querySelectorAll('.nav-links li').forEach(item => item.classList.remove('active-glow'));
+            closeDetailBox();
+            buildSolarSystem();
+        }
+
+        /* ===== THIẾT LẬP HỆ MẶT TRỜI CHẾ ĐỘ NO ===== */
+        let solarAnimId = null;
+        let planetEls = [];
+
+        const orbitConfigs = [
+            { rx: 180, ry: 80,  speed: 0.00020 },
+            { rx: 260, ry: 120, speed: 0.00016 },
+            { rx: 340, ry: 160, speed: 0.00013 },
+            { rx: 420, ry: 200, speed: 0.00010 },
+            { rx: 500, ry: 240, speed: 0.00008 },
+            { rx: 580, ry: 280, speed: 0.00006 }
+        ];
+
+        function buildSolarSystem() {
+            planetLayer.innerHTML = '';
+            orbitLinesContainer.innerHTML = '';
+            planetEls = [];
+
+            const keys = Object.keys(pieceData);
+
+            orbitConfigs.forEach(cfg => {
+                const line = document.createElement('div');
+                line.className = 'orbit-ellipse-line';
+                line.style.width = (cfg.rx * 2) + 'px';
+                line.style.height = (cfg.ry * 2) + 'px';
+                orbitLinesContainer.appendChild(line);
+            });
+
+            keys.forEach((key, i) => {
+                const data = pieceData[key];
+                const cfg = orbitConfigs[i];
+
+                const el = document.createElement('div');
+                el.className = 'planet';
+                el.dataset.key = key;
+
+                const label = document.createElement('div');
+                label.className = 'planet-label';
+                label.innerText = data.title;
+                el.appendChild(label);
+
+                const imgWrap = document.createElement('div');
+                imgWrap.className = 'planet-img-wrapper';
+
+                const img = document.createElement('img');
+                img.src = data.planetImg;
+                img.alt = data.title;
+
+                imgWrap.appendChild(img);
+                el.appendChild(imgWrap);
+
+                el.addEventListener('click', () => openDetailBox(key));
+                planetLayer.appendChild(el);
+
+                const startAngle = (Math.PI * 2 / keys.length) * i;
+
+                planetEls.push({
+                    el: el,
+                    angle: startAngle,
+                    speed: cfg.speed,
+                    rx: cfg.rx,
+                    ry: cfg.ry
+                });
+            });
+
+            stopSolarAnimation();
+            animateSolar();
+        }
+
+        function animateSolar() {
+            stopSolarAnimation();
+            let lastTime = performance.now();
+
+            function frame(now) {
+                const dt = now - lastTime;
+                lastTime = now;
+
+                planetEls.forEach(p => {
+                    p.angle += p.speed * dt;
+
+                    const x = Math.cos(p.angle) * p.rx;
+                    const y = Math.sin(p.angle) * p.ry;
+
+                    const depth = Math.sin(p.angle);
+                    const scale = 0.75 + (depth + 1) / 2 * 0.35;
+                    const z = Math.round((depth + 1) * 100);
+
+                    p.el.style.transform = `translate(-50%, -50%) translate(${x}px, ${y}px) scale(${scale})`;
+                    p.el.style.zIndex = z;
+                });
+
+                solarAnimId = requestAnimationFrame(frame);
+            }
+            solarAnimId = requestAnimationFrame(frame);
+        }
+
+        function stopSolarAnimation() {
+            if (solarAnimId) {
+                cancelAnimationFrame(solarAnimId);
+                solarAnimId = null;
+            }
+        }
+
+        const fallingPhotosLayer = document.getElementById('falling-photos-layer');
+        const aboutFallPhotos = ['about1.jpg', 'about2.jpg', 'about3.jpg', 'about4.jpg'];
+        let fallingPhotosInterval = null;
+
+        function spawnFallingPhoto() {
+            const side = Math.random() < 0.5 ? 'left' : 'right';
+            const img = aboutFallPhotos[Math.floor(Math.random() * aboutFallPhotos.length)];
+
+            const el = document.createElement('div');
+            el.className = 'falling-photo';
+
+            const size = 100 + Math.random() * 70;
+            el.style.width = size + 'px';
+
+            if (side === 'left') {
+                el.style.left = (Math.random() * 12) + 'vw';
+            } else {
+                el.style.left = (78 + Math.random() * 12) + 'vw';
+            }
+
+            const duration = 9 + Math.random() * 7;
+            el.style.animationDuration = duration + 's';
+
+            const rotStart = (Math.random() * 30 - 15).toFixed(1) + 'deg';
+            const rotEnd = (Math.random() * 60 - 30).toFixed(1) + 'deg';
+            el.style.setProperty('--rot-start', rotStart);
+            el.style.setProperty('--rot-end', rotEnd);
+
+            el.innerHTML = `<img src="${img}" alt="Ảnh kỷ niệm">`;
+
+            fallingPhotosLayer.appendChild(el);
+
+            setTimeout(() => { el.remove(); }, duration * 1000 + 200);
+        }
+
+        function startFallingPhotos() {
+    if (fallingPhotosInterval) return;
+    
+    // Gọi tạo ảnh rơi ngay lập tức 3-4 tấm liên tiếp khi vừa bấm vào
+    spawnFallingPhoto();
+    spawnFallingPhoto();
+    spawnFallingPhoto();
+
+    // Rút ngắn thời gian lặp lại giữa các lần xuất hiện ảnh mới (ví dụ: 300ms - 600ms thay vì 900ms - 1600ms)
+    fallingPhotosInterval = setInterval(() => {
+        spawnFallingPhoto();
+    }, 300 + Math.random() * 300);
+}
+
+        function stopFallingPhotos() {
+            if (fallingPhotosInterval) {
+                clearInterval(fallingPhotosInterval);
+                fallingPhotosInterval = null;
+            }
+            fallingPhotosLayer.innerHTML = '';
+        }
+
+        function openDetailBox(key) {
+            const data = pieceData[key];
+            if (!data) return;
+
+            stopSolarAnimation();
+
+            detailTitle.innerText = `[ ${data.title} ]`;
+            detailBody.innerHTML = data.info;
+            detailBox.classList.add('open');
+            detailBox.classList.toggle('contact-mode', key === 'K');
+            detailBox.classList.toggle('education-mode', key === 'B');
+
+            // Gắn sự kiện click cho các mục in đậm trong EXPERIENCE để mở gallery ảnh
+            detailBody.querySelectorAll('.exp-entry-title').forEach(el => {
+                el.addEventListener('click', () => {
+                    const galleryKey = el.getAttribute('data-gallery');
+                    openCardGallery(galleryKey);
+                });
+            });
+
+            // Gắn sự kiện gửi form Contact Me bằng AJAX (không load lại trang)
+            const contactForm = document.getElementById('contact-me-form');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const btn = document.getElementById('cf-submit-btn');
+                    const status = document.getElementById('cf-status');
+                    btn.disabled = true;
+                    btn.innerText = 'Đang gửi...';
+                    status.style.color = '#7dfcff';
+                    status.innerText = '';
+
+                    fetch(contactForm.action, {
+                        method: 'POST',
+                        body: new FormData(contactForm),
+                        headers: { 'Accept': 'application/json' }
+                    })
+                    .then(res => {
+                        if (res.ok) {
+                            status.style.color = '#7dfcff';
+                            status.innerText = '✔ Gửi thành công! Cảm ơn bạn đã liên hệ.';
+                            contactForm.reset();
+                        } else {
+                            throw new Error('send failed');
+                        }
+                    })
+                    .catch(() => {
+                        status.style.color = '#ff6b81';
+                        status.innerText = '✖ Gửi thất bại, vui lòng thử lại sau.';
+                    })
+                    .finally(() => {
+                        btn.disabled = false;
+                        btn.innerText = 'Gửi Tin Nhắn';
+                    });
+                });
+            }
+
+            document.querySelectorAll('.nav-links li').forEach(item => item.classList.remove('active-glow'));
+            const navItem = document.getElementById(data.navId);
+            if (navItem) navItem.classList.add('active-glow');
+
+            if (key === 'P') {
+                startFallingPhotos();
+            } else {
+                stopFallingPhotos();
+            }
+        }
+
+        function closeDetailBox() {
+            detailBox.classList.remove('open');
+            stopFallingPhotos();
+            animateSolar();
+        }
+
+        detailClose.addEventListener('click', closeDetailBox);
+
+        document.querySelectorAll('.nav-links li').forEach(li => {
+            li.addEventListener('click', function() {
+                const key = this.getAttribute('data-key');
+                if (!isGameMode) {
+                    openDetailBox(key);
+                }
+            });
+        });
+
+        // ================= LOGIC CỜ VUA (GAME MODE - LẤY HOÀN TOÀN TỪ INDEX SOURCE 4) =================
+        const revealOrder = ['P', 'Q', 'N', 'B', 'R', 'K'];
+        let revealIndex = 0;
+        let boardState = [];
+        const symbols = { 'P':'♙', 'R':'♖', 'N':'♘', 'B':'♗', 'Q':'♕', 'K':'♔', 'p':'♟', 'r':'♜', 'n':'♞', 'b':'♝', 'q':'♛', 'k':'♚' };
+        let selectedSquare = null;
+        let validMoves = [];
+        let lastMove = null;
+
+        function initInitialBoardState() {
+            boardState = [
+                ['r','','','','k','','',''],
+                ['p','p','','','q','p','p','p'],
+                ['','','n','','','','',''],
+                ['','','','b','P','','',''],
+                ['','','','','','','',''],
+                ['','','N','','','B','',''],
+                ['P','P','P','','','P','P','P'],
+                ['R','','','Q','K','','','R']
+            ];
+            selectedSquare = null;
+            validMoves = [];
+            lastMove = null;
+            revealIndex = 0;
+        }
+
+        function addMessage(text, className) {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `message ${className}`;
+            msgDiv.innerHTML = text;
+            chatContent.appendChild(msgDiv);
+            chatContent.scrollTop = chatContent.scrollHeight;
+
+            msgDiv.querySelectorAll('.exp-entry-title').forEach(el => {
+                el.addEventListener('click', () => {
+                    const galleryKey = el.getAttribute('data-gallery');
+                    openCardGallery(galleryKey);
+                });
+            });
+        }
+
+        function revealNextInfo(capturedName) {
+            const capturedLabel = capturedName ? capturedName.toUpperCase() : '';
+
+            if (revealIndex >= revealOrder.length) {
+                addMessage(`<strong>BẠN ĐÃ HẠ GỤC QUÂN ${capturedLabel}</strong><br><br>Tất cả thông tin đã được mở khóa hết rồi!`, 'msg-success');
+                return;
+            }
+
+            const key = revealOrder[revealIndex];
+            const data = pieceData[key];
+            revealIndex++;
+
+            document.querySelectorAll('.nav-links li').forEach(li => li.classList.remove('active-glow'));
+            document.getElementById(data.navId).classList.add('active-glow');
+
+            addMessage(`<strong>BẠN ĐÃ HẠ GỤC QUÂN ${capturedLabel}</strong><br><br>Mở khóa thành công [${data.title}]:<br><em>"${data.info}"</em>`, 'msg-success');
+        }
+
+        function revealAllRemaining() {
+            while (revealIndex < revealOrder.length) {
+                const key = revealOrder[revealIndex];
+                const data = pieceData[key];
+                revealIndex++;
+                addMessage(`
+                    <div style="text-align:center; margin-bottom: 10px;">
+                        <span class="clickable-title">[ ${data.title} ]</span>
+                    </div>
+                    <div>${data.info}</div>
+                `, 'msg-web');
+            }
+            document.querySelectorAll('.nav-links li').forEach(li => li.classList.add('active-glow'));
+        }
+
+        function isKingInCheck(board, isWhiteKing) {
+            let kingR = -1, kingC = -1;
+            const kingChar = isWhiteKing ? 'K' : 'k';
+            for (let r = 0; r < 8; r++) {
+                for (let c = 0; c < 8; c++) {
+                    if (board[r][c] === kingChar) { kingR = r; kingC = c; break; }
+                }
+            }
+            if (kingR === -1) return false;
+            for (let r = 0; r < 8; r++) {
+                for (let c = 0; c < 8; c++) {
+                    let p = board[r][c];
+                    if (p && (p === p.toUpperCase()) !== isWhiteKing) {
+                        let moves = getPseudoLegalMoves(board, r, c, p, !isWhiteKing);
+                        if (moves.some(m => m.r === kingR && m.c === kingC)) return true;
+                    }
+                }
+            }
+            return false;
+        }
+
+        function simulateMove(board, fromR, fromC, toR, toC) {
+            let newBoard = board.map(row => [...row]);
+            newBoard[toR][toC] = newBoard[fromR][fromC];
+            newBoard[fromR][fromC] = '';
+            return newBoard;
+        }
+
+        function getPseudoLegalMoves(currentBoard, r, c, piece, isWhite) {
+            let moves = [];
+            const isEnemy = (tr, tc) => { const target = currentBoard[tr][tc]; if (!target) return false; return (target === target.toUpperCase()) !== isWhite; };
+            const isEmpty = (tr, tc) => currentBoard[tr][tc] === '';
+            const addSlidingMoves = (dirs) => {
+                for (let d of dirs) {
+                    let nr = r + d[0], nc = c + d[1];
+                    while (nr >= 0 && nr < 8 && nc >= 0 && nc < 8) {
+                        if (isEmpty(nr, nc)) { moves.push({r: nr, c: nc, capture: false}); }
+                        else { if (isEnemy(nr, nc)) moves.push({r: nr, c: nc, capture: true}); break; }
+                        nr += d[0]; nc += d[1];
+                    }
+                }
+            };
+
+            const pieceType = piece.toUpperCase();
+            if (pieceType === 'P') {
+                const dir = isWhite ? -1 : 1;
+                const startRow = isWhite ? 6 : 1;
+                if (r+dir >= 0 && r+dir < 8) {
+                    if (isEmpty(r+dir, c)) {
+                        moves.push({r: r+dir, c: c, capture: false});
+                        if (r === startRow && isEmpty(r+dir*2, c)) {
+                            moves.push({r: r+dir*2, c: c, capture: false});
+                        }
+                    }
+                    if (c > 0 && isEnemy(r+dir, c-1)) moves.push({r: r+dir, c: c-1, capture: true});
+                    if (c < 7 && isEnemy(r+dir, c+1)) moves.push({r: r+dir, c: c+1, capture: true});
+                }
+            }
+            else if (pieceType === 'N') {
+                const knightMoves = [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
+                for (let m of knightMoves) {
+                    let nr = r + m[0], nc = c + m[1];
+                    if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8) {
+                        if (isEmpty(nr, nc)) moves.push({r: nr, c: nc, capture: false});
+                        else if (isEnemy(nr, nc)) moves.push({r: nr, c: nc, capture: true});
+                    }
+                }
+            }
+            else if (pieceType === 'R') { addSlidingMoves([[-1,0], [1,0], [0,-1], [0,1]]); }
+            else if (pieceType === 'B') { addSlidingMoves([[-1,-1], [-1,1], [1,-1], [1,1]]); }
+            else if (pieceType === 'Q') { addSlidingMoves([[-1,0], [1,0], [0,-1], [0,1], [-1,-1], [-1,1], [1,-1], [1,1]]); }
+            else if (pieceType === 'K') {
+                const kingMoves = [[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[-1,1],[1,-1],[1,1]];
+                for (let m of kingMoves) {
+                    let nr = r + m[0], nc = c + m[1];
+                    if (nr >= 0 && nr < 8 && nc >= 0 && nc < 8) {
+                        if (isEmpty(nr, nc)) moves.push({r: nr, c: nc, capture: false});
+                        else if (isEnemy(nr, nc)) moves.push({r: nr, c: nc, capture: true});
+                    }
+                }
+            }
+            return moves;
+        }
+
+        function getStrictLegalMoves(board, r, c, piece, isWhite) {
+            let pseudoMoves = getPseudoLegalMoves(board, r, c, piece, isWhite);
+            return pseudoMoves.filter(m => {
+                let testBoard = simulateMove(board, r, c, m.r, m.c);
+                return !isKingInCheck(testBoard, isWhite);
+            });
+        }
+
+        function renderBoard() {
+            if(!isGameMode) return;
+
+            boardEl.innerHTML = '';
+            const whiteInCheck = isKingInCheck(boardState, true);
+            const blackInCheck = isKingInCheck(boardState, false);
+
+            for (let r = 0; r < 8; r++) {
+                for (let c = 0; c < 8; c++) {
+                    const sq = document.createElement('div');
+                    let classNames = `square ${(r + c) % 2 === 0 ? 'light' : 'dark'}`;
+
+                    if(selectedSquare && selectedSquare.r === r && selectedSquare.c === c) classNames += ' selected';
+                    if(lastMove && ((lastMove.fromR === r && lastMove.fromC === c) || (lastMove.toR === r && lastMove.toC === c))) classNames += ' last-move';
+
+                    const pieceChar = boardState[r][c];
+
+                    if(pieceChar === 'K' && whiteInCheck) classNames += ' in-check';
+                    if(pieceChar === 'k' && blackInCheck) classNames += ' in-check';
+
+                    sq.className = classNames;
+                    sq.dataset.r = r;
+                    sq.dataset.c = c;
+
+                    if (pieceChar) {
+                        const isWhite = pieceChar === pieceChar.toUpperCase();
+                        sq.innerHTML = `<div class="piece ${isWhite ? 'white' : 'black'}">${symbols[pieceChar]}</div>`;
+                    }
+
+                    const moveMatch = validMoves.find(m => m.r === r && m.c === c);
+                    if (moveMatch) sq.classList.add(moveMatch.capture ? 'hint-capture' : 'hint');
+
+                    sq.addEventListener('click', () => handleSquareClick(r, c));
+                    boardEl.appendChild(sq);
+                }
+            }
+
+            if (whiteInCheck && document.querySelectorAll('.in-check').length > 0) {
+                if (!chatContent.lastChild || !chatContent.lastChild.innerHTML.includes("CHIẾU TƯỚNG")) {
+                     addMessage("Hệ thống: CHIẾU TƯỚNG! Bạn phải bảo vệ Vua.", "msg-system msg-alert");
+                }
+            }
+        }
+
+        function handleSquareClick(r, c) {
+            const clickedPiece = boardState[r][c];
+            const isWhite = clickedPiece && clickedPiece === clickedPiece.toUpperCase();
+            const moveMatch = validMoves.find(m => m.r === r && m.c === c);
+
+            if (selectedSquare && moveMatch) {
+                const capturedPiece = boardState[r][c];
+
+                boardState[r][c] = boardState[selectedSquare.r][selectedSquare.c];
+                boardState[selectedSquare.r][selectedSquare.c] = '';
+
+                lastMove = { fromR: selectedSquare.r, fromC: selectedSquare.c, toR: r, toC: c };
+                selectedSquare = null;
+                validMoves = [];
+                renderBoard();
+
+                if (capturedPiece) {
+                    const blackPieceType = capturedPiece.toUpperCase();
+                    const capturedName = symbols[blackPieceType] ? (pieceData[blackPieceType] ? pieceData[blackPieceType].name : blackPieceType) : blackPieceType;
+                    revealNextInfo(capturedName);
+                }
+
+                setTimeout(aiTurn, 600);
+                return;
+            }
+
+            if (isWhite) {
+                selectedSquare = {r, c};
+                validMoves = getStrictLegalMoves(boardState, r, c, clickedPiece, true);
+            } else {
+                selectedSquare = null;
+                validMoves = [];
+            }
+            renderBoard();
+        }
+
+        function aiTurn() {
+            let allLegalMoves = [];
+            for (let r = 0; r < 8; r++) {
+                for (let c = 0; c < 8; c++) {
+                    const piece = boardState[r][c];
+                    if (piece && piece === piece.toLowerCase()) {
+                        const moves = getStrictLegalMoves(boardState, r, c, piece, false);
+                        moves.forEach(m => { allLegalMoves.push({ fromR: r, fromC: c, toR: m.r, toC: m.c, capture: m.capture }); });
+                    }
+                }
+            }
+
+            if (allLegalMoves.length === 0) {
+                if (isKingInCheck(boardState, false)) {
+                    addMessage("Hệ thống: <strong>CHECKMATE!</strong> Bạn đã chiến thắng. Toàn bộ thông tin đã được mở khóa!", "msg-success");
+                    revealAllRemaining();
+                } else { addMessage("Hệ thống: HÒA CỜ! Web không còn nước đi.", "msg-system"); }
+                return;
+            }
+
+            let possibleCaptures = allLegalMoves.filter(m => m.capture);
+            let chosenMove = possibleCaptures.length > 0
+                ? possibleCaptures[Math.floor(Math.random() * possibleCaptures.length)]
+                : allLegalMoves[Math.floor(Math.random() * allLegalMoves.length)];
+
+            boardState[chosenMove.toR][chosenMove.toC] = boardState[chosenMove.fromR][chosenMove.fromC];
+            boardState[chosenMove.fromR][chosenMove.fromC] = '';
+            lastMove = { fromR: chosenMove.fromR, fromC: chosenMove.fromC, toR: chosenMove.toR, toC: chosenMove.toC };
+
+            renderBoard();
+        }
+    </script>
+</body>
+</html>
